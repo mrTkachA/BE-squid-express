@@ -1,0 +1,26 @@
+ # Dependencies
+ node_modules/
+
+ # Environment variables (passwords, secrets)
+ .env
+ .env.*
+ !.env.example
+
+ # Build output
+ dist/
+ build/
+
+ # Logs
+ logs/
+ *.log
+ npm-debug.log*
+
+ # TypeScript
+ *.tsbuildinfo
+
+ # OS files
+ .DS_Store
+
+ # IDE (WebStorm / IntelliJ, VS Code)
+ .idea/
+ .vscode/

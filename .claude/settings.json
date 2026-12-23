@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git add:*)",
+      "Edit(**/*.ts)",
+      "Edit(**/*.js)",
+      "Edit(**/*.json)",
+      "Edit(**/*.yml)",
+      "Edit(**/.env)",
+      "Write(**/*.ts)",
+      "Write(**/*.js)",
+      "Write(**/*.json)",
+      "Write(**/*.yml)",
+      "Write(**/.env)"
+    ]
+  }
+}
