@@ -1,7 +1,6 @@
 import express from "express";
-import type { Request, Response } from "express";
 import cors from "cors";
-import { initDB } from "./initDB.ts";
+import { initDB } from "./postgress/initDB";
 import { router } from "./routes";
 
 const app = express();

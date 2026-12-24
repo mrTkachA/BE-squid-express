@@ -1,6 +1,6 @@
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
-import { pool } from "../db.js";
+import { pool } from "../postgress/db";
 
 export const gamesRouter = express.Router();
 
