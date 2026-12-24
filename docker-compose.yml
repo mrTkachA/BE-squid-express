@@ -2,11 +2,11 @@ services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_USER: squid_admin
-      POSTGRES_PASSWORD: squid_pass
-      POSTGRES_DB: squid_game
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DATABASE}
     ports:
-      - "5432:5432"
+      - "${PG_POOL_PORT}:5432"
 
   adminer:
     image: adminer

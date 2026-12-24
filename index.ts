@@ -14,7 +14,7 @@ app.get("/health", (_req: Request, res: Response) => {
 });
 
 // Start server
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.EXPRESS_PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🎮 Squid Game API running on http://localhost:${PORT}`);
   console.log(`📊 Database UI: http://localhost:8080`);

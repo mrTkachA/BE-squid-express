@@ -4,12 +4,12 @@
 
 This is a pet project. It is a REST API with a "Squid Game" theme.
 
-**Current stage: setup.** The server starts and the database is ready to run. The game logic, routes, and database code are not written yet. This file will grow with the project.
+**Current stage: setup.** The server starts and the database is ready to run. The game logic and routes are not written yet. This file will grow with the project.
 
 ## Tech stack
 
 - Node.js with ES modules (`"type": "module"`)
-- TypeScript (`index.ts`)
+- TypeScript
 - Express `^5.3.0`
 - `cors` – allows requests from other domains
 - `pg` – PostgreSQL client (installed, not used in code yet)
@@ -19,21 +19,38 @@ This is a pet project. It is a REST API with a "Squid Game" theme.
 
 ```
 index.ts            # Entry point: Express app
-docker-compose.yml  # postgres:15-alpine (port 5432) + adminer (port 8080)
-.env                # Environment variables (only PORT for now)
+docker-compose.yml  # postgres:15-alpine + adminer (port 8080)
+.env                # Environment variables (not in Git)
+tsconfig.json       # TypeScript settings
 package.json        # Dependencies and scripts
+.gitignore          # Ignored files (node_modules, .env, ...)
+.claude/            # Claude instructions, skills, and settings
 ```
 
 ## What works now
 
 - Middleware: `cors()` and `express.json()`
 - One endpoint: `GET /health` returns `{ status: "OK", time }`
-- Port: `process.env.PORT` or `3000`
+- Server port: `process.env.EXPRESS_PORT` or `3000`
+
+## Environment variables (`.env`)
+
+| Variable            | Used in                          | Meaning                         |
+| ------------------- | -------------------------------- | ------------------------------- |
+| `EXPRESS_PORT`      | `index.ts`                       | Port of the Express server      |
+| `POSTGRES_HOST`     | (not used yet)                   | Database host                   |
+| `POSTGRES_PORT`     | `docker-compose.yml`             | Database port                   |
+| `POSTGRES_DATABASE` | `docker-compose.yml`             | Database name                   |
+| `POSTGRES_USER`     | `docker-compose.yml`             | Database user                   |
+| `POSTGRES_PASSWORD` | `docker-compose.yml`             | Database password               |
+
+- `.env` is listed in `.gitignore`. Never commit it.
+- Docker Compose reads `.env` by itself. Node.js does not (see "Known issues").
+- All `process.env` values are strings. Change the port to a number when you use it: `Number(process.env.POSTGRES_PORT) || 5432`.
 
 ## Database
 
-- PostgreSQL user: `squid_admin`, database: `squid_game`, port: `5432`
-- Adminer: http://localhost:8080 (default server: `postgres`)
+- Adminer: http://localhost:8080 (system: PostgreSQL, server: `postgres`)
 - The credentials are for local development only.
 - The app does not connect to the database yet. There is no `Pool` or `Client` from `pg`.
 
@@ -47,11 +64,12 @@ npm start              # run without watch mode
 
 ## Known issues and next steps
 
-- The `start` script in `package.json` has a typo: `"node index.t s"`. It should be `node index.ts`.
-- The `.env` file is not loaded yet. The app needs `dotenv` or `node --env-file=.env`.
-- Running `.ts` files with plain `node` needs Node.js 22.6+ (type stripping). `tsconfig.json` is set for this (`esModuleInterop`, `nodenext`, `noEmit`).
-- Next steps: connect to PostgreSQL, add database tables, add game routes, add error handling, add validation.
-- When the project goes to Git, add `.env` to `.gitignore`.
+- `package.json`: the `start` script has a typo (`"node index.t s"`). It should be `node index.ts`.
+- `package.json`: the scripts do not load `.env` yet. Add `--env-file=.env`, for example `node --env-file=.env --watch index.ts`. Without it, all `process.env` values are `undefined`.
+- `docker-compose.yml` uses `${PG_POOL_PORT}`, but `.env` has `POSTGRES_PORT`. The names must be the same.
+- `.gitignore`: the lines start with a space. Git does not ignore files with this pattern. Remove the space at the start of each line.
+- Running `.ts` files with plain `node` needs Node.js 22.6+ (type stripping).
+- Next steps: add database tables, add game routes, add error handling, add validation.
 
 ## Code style
 
