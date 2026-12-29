@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import { initDB } from "./postgress/initDB";
 import { router } from "./routes";
+import { basicAuthMiddleWare } from "./middleware/auth.ts";
 
 const app = express();
 

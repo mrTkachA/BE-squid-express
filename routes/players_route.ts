@@ -2,6 +2,7 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import { pool } from "../postgress/db.ts";
 import { DatabaseError } from "pg";
+import { basicAuthMiddleWare } from "../middleware/auth.ts";
 
 export const playersRouter = express.Router();
 
@@ -29,29 +30,35 @@ playersRouter.get(
   },
 );
 
-playersRouter.post("/", async (req: Request, res: Response) => {
-  const { name, number, startSalary } = req.body;
-  const DB_UNIQUE_ERROR_CODE = "23505";
-  console.log(req.body);
+playersRouter.post(
+  "/",
+  [basicAuthMiddleWare],
+  async (req: Request, res: Response) => {
+    const { name, number, startSalary } = req.body;
+    const DB_UNIQUE_ERROR_CODE = "23505";
+    console.log(req.body);
 
-  try {
-    const result = await pool.query(
-      `INSERT INTO players (name, number, start_salary) VALUES ($1, $2, $3) RETURNING *`,
-      [name, number, startSalary],
-    );
+    try {
+      const result = await pool.query(
+        `INSERT INTO players (name, number, start_salary) VALUES ($1, $2, $3) RETURNING *`,
+        [name, number, startSalary],
+      );
 
-    res.status(200).json(result.rows[0]);
-  } catch (err) {
-    if (err instanceof DatabaseError && err.code === DB_UNIQUE_ERROR_CODE) {
-      return res.status(400).json({ error: "Player number already exists" });
+      res.status(200).json(result.rows[0]);
+    } catch (err) {
+      if (err instanceof DatabaseError && err.code === DB_UNIQUE_ERROR_CODE) {
+        return res.status(400).json({ error: "Player number already exists" });
+      }
+      const message =
+        err instanceof Error ? err.message : "Unknown server error";
+      res.status(400).json({ error: message });
     }
-    const message = err instanceof Error ? err.message : "Unknown server error";
-    res.status(400).json({ error: message });
-  }
-});
+  },
+);
 
 playersRouter.put(
   "/:id/not-ready",
+  [basicAuthMiddleWare],
   async (req: Request, res: Response, next: NextFunction) => {
     const { id } = req.params;
     try {
@@ -98,6 +105,7 @@ playersRouter.put(
 
 playersRouter.put(
   "/:id/coach",
+  [basicAuthMiddleWare],
   async (req: Request, res: Response, next: NextFunction) => {
     const { id } = req.params;
 

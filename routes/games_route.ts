@@ -1,6 +1,7 @@
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import { pool } from "../postgress/db";
+import { basicAuthMiddleWare } from "../middleware/auth.ts";
 
 export const gamesRouter = express.Router();
 
@@ -50,6 +51,7 @@ gamesRouter.post("/", async (req: Request, res: Response) => {
 
 gamesRouter.put(
   "/:id/activate",
+  [basicAuthMiddleWare],
   async (req: Request<{ id: string }>, res: Response) => {
     const id = parseInt(req.params.id);
 
@@ -139,6 +141,7 @@ gamesRouter.put(
 
 gamesRouter.put(
   "/:id/deactivate",
+  [basicAuthMiddleWare],
   async (req: Request<{ id: string }>, res: Response) => {
     // const id = req.params.id);
     const id = parseInt(req.params.id);
