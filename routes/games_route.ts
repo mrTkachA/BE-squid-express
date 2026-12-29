@@ -1,12 +1,14 @@
 import express from "express";
 import type { Request, Response } from "express";
 import { pool } from "../postgress/db";
-import { basicAuthMiddleWare } from "../middleware/auth.ts";
-import { addGame } from "../useCases/games/addGames.ts";
-import { isHttpError } from "../types.ts";
-import { getAllGames } from "../useCases/games/getAllGames.ts";
-import { activateGameById } from "../useCases/games/activateGameById.ts";
-import { deactivateGameById } from "../useCases/games/deactivateGameById.ts";
+import { basicAuthMiddleWare } from "../middleware/auth";
+import { isHttpError } from "../types";
+import {
+  addGame,
+  getAllGames,
+  activateGameById,
+  deactivateGameById,
+} from "../useCases/games";
 
 export const gamesRouter = express.Router();
 
@@ -40,7 +42,7 @@ gamesRouter.post("/", async (req: Request, res: Response) => {
       const message = err.message;
       res.status(status).json({ error: message });
     }
-    res.status(400).json({ error: "Unknown error" });
+    res.status(500).json({ error: "Unknown error" });
   }
 });
 
@@ -61,7 +63,7 @@ gamesRouter.put(
         const message = err.message;
         return res.status(status).json({ error: message });
       }
-      res.status(400).json({ error: "Unknown error" });
+      res.status(500).json({ error: "Unknown error" });
     } finally {
       client.release();
     }
@@ -89,7 +91,7 @@ gamesRouter.put(
         const message = err.message;
         return res.status(status).json({ error: message });
       }
-      res.status(400).json({ error: "Unknown error" });
+      res.status(500).json({ error: "Unknown error" });
     } finally {
       client.release();
     }
