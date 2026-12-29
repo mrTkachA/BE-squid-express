@@ -1,15 +1,15 @@
 import express from "express";
 import type { Request, Response } from "express";
 import { DatabaseError } from "pg";
-import { basicAuthMiddleWare } from "../middleware/auth";
-import { isHttpError } from "../types";
-import { parseId } from "../utils/parseId";
+import { basicAuthMiddleWare } from "../middleware/auth.ts";
+import { isHttpError } from "../types.ts";
+import { parseId } from "../utils/parseId.ts";
 import {
   addNewPlayer,
   getAllReadyPlayers,
   markPlayerAsReady,
   markPlayerAsNotReady,
-} from "../useCases/players";
+} from "../useCases/players/index.ts";
 
 export const playersRouter = express.Router();
 

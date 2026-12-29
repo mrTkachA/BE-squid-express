@@ -1,5 +1,5 @@
 import type { Pool, PoolClient } from "pg";
-import { pool } from "../postgress/db";
+import { pool } from "../postgress/db.ts";
 
 // db can be the whole pool or one client inside a transaction
 export const createGamesRepository = (db: Pool | PoolClient) => ({

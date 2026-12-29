@@ -1,5 +1,5 @@
-import { gamesRepository } from "../../repositories/gamesRepository";
-import { playersRepository } from "../../repositories/playersRepository";
+import { gamesRepository } from "../../repositories/gamesRepository.ts";
+import { playersRepository } from "../../repositories/playersRepository.ts";
 
 export const markPlayerAsNotReady = async (id: number) => {
   const activeGame = await gamesRepository.findActiveGame();

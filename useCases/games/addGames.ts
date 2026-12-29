@@ -1,4 +1,4 @@
-import { gamesRepository } from "../../repositories/gamesRepository";
+import { gamesRepository } from "../../repositories/gamesRepository.ts";
 
 export const addGame = async (command: { name: string }) => {
   const { name } = command;

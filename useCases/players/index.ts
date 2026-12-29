@@ -1,7 +1,7 @@
-import { getAllReadyPlayers } from "./getAllPlayers";
-import { addNewPlayer } from "./addNewPlayer";
-import { markPlayerAsNotReady } from "./markPlayerAsNotReady";
-import { markPlayerAsReady } from "./markPlayerAsReady";
+import { getAllReadyPlayers } from "./getAllPlayers.ts";
+import { addNewPlayer } from "./addNewPlayer.ts";
+import { markPlayerAsNotReady } from "./markPlayerAsNotReady.ts";
+import { markPlayerAsReady } from "./markPlayerAsReady.ts";
 
 export {
   getAllReadyPlayers,

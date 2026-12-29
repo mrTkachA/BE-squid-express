@@ -1,18 +1,18 @@
 import express from "express";
 import type { Request, Response } from "express";
 import { DatabaseError } from "pg";
-import { withTransaction } from "../postgress/transaction";
-import { basicAuthMiddleWare } from "../middleware/auth";
-import { isHttpError } from "../types";
-import { parseId } from "../utils/parseId";
-import { createGamesRepository } from "../repositories/gamesRepository";
+import { withTransaction } from "../postgress/transaction.ts";
+import { basicAuthMiddleWare } from "../middleware/auth.ts";
+import { isHttpError } from "../types.ts";
+import { parseId } from "../utils/parseId.ts";
+import { createGamesRepository } from "../repositories/gamesRepository.ts";
 import {
   addGame,
   getAllGames,
   activateGameById,
   deactivateGameById,
   deleteGameById,
-} from "../useCases/games";
+} from "../useCases/games/index.ts";
 
 export const gamesRouter = express.Router();
 

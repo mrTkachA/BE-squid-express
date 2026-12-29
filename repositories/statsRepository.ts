@@ -1,4 +1,4 @@
-import { pool } from "../postgress/db";
+import { pool } from "../postgress/db.ts";
 
 export const statsRepository = {
   getAllStats: async () => {

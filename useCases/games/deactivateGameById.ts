@@ -1,4 +1,4 @@
-import type { GamesRepository } from "../../repositories/gamesRepository";
+import type { GamesRepository } from "../../repositories/gamesRepository.ts";
 
 export const deactivateGameById = async (
   id: number,

@@ -1,4 +1,4 @@
-import { playersRepository } from "../../repositories/playersRepository";
+import { playersRepository } from "../../repositories/playersRepository.ts";
 
 export const addNewPlayer = async (body: unknown) => {
   if (typeof body !== "object" || body === null) {

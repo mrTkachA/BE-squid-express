@@ -1,8 +1,8 @@
-import { activateGameById } from "./activateGameById";
-import { addGame } from "./addGames";
-import { deactivateGameById } from "./deactivateGameById";
-import { deleteGameById } from "./deleteGameById";
-import { getAllGames } from "./getAllGames";
+import { activateGameById } from "./activateGameById.ts";
+import { addGame } from "./addGames.ts";
+import { deactivateGameById } from "./deactivateGameById.ts";
+import { deleteGameById } from "./deleteGameById.ts";
+import { getAllGames } from "./getAllGames.ts";
 
 export {
   activateGameById,

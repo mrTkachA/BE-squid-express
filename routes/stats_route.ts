@@ -1,7 +1,7 @@
 import express from "express";
 import type { Response } from "express";
 import { isHttpError } from "../types.ts";
-import { getAllStatsData } from "../useCases/stats";
+import { getAllStatsData } from "../useCases/stats/index.ts";
 
 export const statsRouter = express.Router();
 

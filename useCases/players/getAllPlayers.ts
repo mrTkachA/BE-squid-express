@@ -1,4 +1,4 @@
-import { playersRepository } from "../../repositories/playersRepository";
+import { playersRepository } from "../../repositories/playersRepository.ts";
 
 export const getAllReadyPlayers = async (readyParam?: string) => {
   if (readyParam === undefined) {

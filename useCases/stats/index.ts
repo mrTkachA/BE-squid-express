@@ -1,3 +1,3 @@
-import { getAllStatsData } from "./getAllStatsData";
+import { getAllStatsData } from "./getAllStatsData.ts";
 
 export { getAllStatsData };

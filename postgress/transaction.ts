@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg";
-import { pool } from "./db";
+import { pool } from "./db.ts";
 
 // Runs fn inside one transaction: COMMIT on success, ROLLBACK on any error
 export const withTransaction = async <T>(

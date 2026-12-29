@@ -1,4 +1,4 @@
-import { statsRepository } from "../../repositories/statsRepository";
+import { statsRepository } from "../../repositories/statsRepository.ts";
 
 export const getAllStatsData = async () => {
   const [players, notReady, activeGame, gameStats, salaryStats] =
