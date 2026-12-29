@@ -36,7 +36,6 @@ playersRouter.post(
   async (req: Request, res: Response) => {
     const { name, number, startSalary } = req.body;
     const DB_UNIQUE_ERROR_CODE = "23505";
-    console.log(req.body);
 
     try {
       const result = await pool.query(
