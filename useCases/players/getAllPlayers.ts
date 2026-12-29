@@ -1,20 +1,13 @@
-import { pool } from "../../postgress/db";
+import { playersRepository } from "../../repositories/playersRepository";
 
 export const getAllReadyPlayers = async (readyParam?: string) => {
-  let query = "SELECT * FROM players";
-  const params: boolean[] = [];
-
-  if (readyParam !== undefined) {
-    if (readyParam !== "true" && readyParam !== "false") {
-      throw { status: 400, message: "ready must be 'true' or 'false'" };
-    }
-
-    query += " WHERE is_ready = $1";
-    params.push(readyParam === "true");
+  if (readyParam === undefined) {
+    return await playersRepository.findAll();
   }
 
-  query += ` ORDER BY number`;
+  if (readyParam !== "true" && readyParam !== "false") {
+    throw { status: 400, message: "ready must be 'true' or 'false'" };
+  }
 
-  const result = await pool.query(query, params);
-  return result.rows;
+  return await playersRepository.findAll(readyParam === "true");
 };

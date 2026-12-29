@@ -1,6 +1,25 @@
 import { pool } from "../postgress/db";
 
 export const playersRepository = {
+  findAll: async (ready?: boolean) => {
+    const result =
+      ready === undefined
+        ? await pool.query("SELECT * FROM players ORDER BY number")
+        : await pool.query(
+            "SELECT * FROM players WHERE is_ready = $1 ORDER BY number",
+            [ready],
+          );
+    return result.rows;
+  },
+
+  create: async (name: string, number: number, startSalary: number) => {
+    const result = await pool.query(
+      `INSERT INTO players (name, number, start_salary) VALUES ($1, $2, $3) RETURNING *`,
+      [name, number, startSalary],
+    );
+    return result.rows[0] || null;
+  },
+
   updatePlayerAsNotReady: async (gameId: number, id: number) => {
     const result = await pool.query(
       `

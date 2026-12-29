@@ -1,7 +1,9 @@
-import { type PoolClient } from "pg";
-import { gamesRepository } from "../../repositories/gamesRepository";
+import type { GamesRepository } from "../../repositories/gamesRepository";
 
-export const deactivateGameById = async (id: number, client: PoolClient) => {
+export const deactivateGameById = async (
+  id: number,
+  gamesRepository: GamesRepository,
+) => {
   const targetGame = await gamesRepository.findById(id);
 
   if (!targetGame) {
@@ -19,7 +21,7 @@ export const deactivateGameById = async (id: number, client: PoolClient) => {
   // user can deactivate only the last game
   if (targetGame.id !== lastActivatedGame.id) {
     throw {
-      status: 404,
+      status: 409,
       message:
         "Only the last game in sequence can be finished. Complete all games in order first.",
     };

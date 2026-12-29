@@ -1,25 +1,25 @@
-import { pool } from "../../postgress/db.ts";
-import type { AddPlayerBody } from "../../types.ts";
+import { playersRepository } from "../../repositories/playersRepository";
 
-export const addNewPlayer = async ({
-  name,
-  number,
-  startSalary,
-}: AddPlayerBody) => {
-  if (!name || !name.trim()) {
+export const addNewPlayer = async (body: unknown) => {
+  if (typeof body !== "object" || body === null) {
+    throw { status: 400, message: "Request body is required" };
+  }
+
+  const { name, number, startSalary } = body as Record<string, unknown>;
+
+  if (typeof name !== "string" || !name.trim()) {
     throw { status: 400, message: "Player name is required" };
   }
-  if (!Number.isInteger(number) || number <= 0) {
+  if (typeof number !== "number" || !Number.isInteger(number) || number <= 0) {
     throw { status: 400, message: "Number must be a positive integer" };
   }
-  if (startSalary < 0) {
+  if (
+    typeof startSalary !== "number" ||
+    !Number.isFinite(startSalary) ||
+    startSalary < 0
+  ) {
     throw { status: 400, message: "startSalary must be a non-negative number" };
   }
 
-  const result = await pool.query(
-    `INSERT INTO players (name, number, start_salary) VALUES ($1, $2, $3) RETURNING *`,
-    [name, number, startSalary],
-  );
-
-  return result.rows[0] || null;
+  return await playersRepository.create(name.trim(), number, startSalary);
 };

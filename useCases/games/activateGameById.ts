@@ -1,9 +1,9 @@
-import { gamesRepository } from "../../repositories/gamesRepository.ts";
-import type { PoolClient } from "pg";
+import type { GamesRepository } from "../../repositories/gamesRepository.ts";
 
-export const activateGameById = async (id: number, client: PoolClient) => {
-  await client.query("BEGIN");
-
+export const activateGameById = async (
+  id: number,
+  gamesRepository: GamesRepository,
+) => {
   const activeGame = await gamesRepository.findActiveGame();
 
   const targetGame = await gamesRepository.findById(id);
@@ -41,8 +41,5 @@ export const activateGameById = async (id: number, client: PoolClient) => {
 
   await gamesRepository.deactivateAllGames();
 
-  const result = await gamesRepository.activateSelectedGame(id);
-
-  await client.query("COMMIT");
-  return result;
+  return await gamesRepository.activateSelectedGame(id);
 };

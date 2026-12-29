@@ -1,13 +1,17 @@
 import express from "express";
 import type { Request, Response } from "express";
-import { pool } from "../postgress/db";
+import { DatabaseError } from "pg";
+import { withTransaction } from "../postgress/transaction";
 import { basicAuthMiddleWare } from "../middleware/auth";
 import { isHttpError } from "../types";
+import { parseId } from "../utils/parseId";
+import { createGamesRepository } from "../repositories/gamesRepository";
 import {
   addGame,
   getAllGames,
   activateGameById,
   deactivateGameById,
+  deleteGameById,
 } from "../useCases/games";
 
 export const gamesRouter = express.Router();
@@ -20,21 +24,21 @@ gamesRouter.get("/", async (_, res: Response) => {
     if (isHttpError(err)) {
       return res.status(err.status).json({ error: err.message });
     }
-    res.status(500).json({ message: "Unknown error" });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
 gamesRouter.post("/", async (req: Request, res: Response) => {
   try {
-    const game = await addGame({ name: req.body.name });
+    const game = await addGame({ name: req.body?.name });
     res.status(201).json(game);
   } catch (err) {
     if (isHttpError(err)) {
-      const status = err.status;
-      const message = err.message;
-      return res.status(status).json({ error: message });
+      return res.status(err.status).json({ error: err.message });
     }
-    res.status(500).json({ error: "Unknown error" });
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -42,22 +46,19 @@ gamesRouter.put(
   "/:id/activate",
   [basicAuthMiddleWare],
   async (req: Request<{ id: string }>, res: Response) => {
-    const id = parseInt(req.params.id);
-    const client = await pool.connect();
-
     try {
-      const result = await activateGameById(id, client);
-      res.status(200).json(result);
+      const id = parseId(req.params.id);
+
+      const game = await withTransaction((client) =>
+        activateGameById(id, createGamesRepository(client)),
+      );
+      res.status(200).json(game);
     } catch (err) {
-      await client.query("ROLLBACK");
       if (isHttpError(err)) {
-        const status = err.status;
-        const message = err.message;
-        return res.status(status).json({ error: message });
+        return res.status(err.status).json({ error: err.message });
       }
-      res.status(500).json({ error: "Unknown error" });
-    } finally {
-      client.release();
+      console.error(err);
+      res.status(500).json({ error: "Internal server error" });
     }
   },
 );
@@ -66,27 +67,47 @@ gamesRouter.put(
   "/:id/deactivate",
   [basicAuthMiddleWare],
   async (req: Request<{ id: string }>, res: Response) => {
-    // const id = req.params.id);
-    const id = parseInt(req.params.id);
+    try {
+      const id = parseId(req.params.id);
 
-    const client = await pool.connect();
+      const game = await withTransaction((client) =>
+        deactivateGameById(id, createGamesRepository(client)),
+      );
+      res.status(200).json(game);
+    } catch (err) {
+      if (isHttpError(err)) {
+        return res.status(err.status).json({ error: err.message });
+      }
+      console.error(err);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  },
+);
+
+gamesRouter.delete(
+  "/:id",
+  [basicAuthMiddleWare],
+  async (req: Request<{ id: string }>, res: Response) => {
+    const DB_FOREIGN_KEY_ERROR_CODE = "23503";
 
     try {
-      await client.query("BEGIN");
-      const result = await deactivateGameById(id, client);
+      const id = parseId(req.params.id);
 
-      await client.query("COMMIT");
-      res.status(200).json(result);
+      const game = await withTransaction((client) =>
+        deleteGameById(id, createGamesRepository(client)),
+      );
+      res.status(200).json(game);
     } catch (err) {
-      await client.query("ROLLBACK");
       if (isHttpError(err)) {
-        const status = err.status;
-        const message = err.message;
-        return res.status(status).json({ error: message });
+        return res.status(err.status).json({ error: err.message });
       }
-      res.status(500).json({ error: "Unknown error" });
-    } finally {
-      client.release();
+      if (err instanceof DatabaseError && err.code === DB_FOREIGN_KEY_ERROR_CODE) {
+        return res
+          .status(409)
+          .json({ error: "Cannot delete a game that players refer to." });
+      }
+      console.error(err);
+      res.status(500).json({ error: "Internal server error" });
     }
   },
 );
