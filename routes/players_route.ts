@@ -41,13 +41,13 @@ playersRouter.post(
     try {
       const result = await addNewPlayer({ name, number, startSalary });
 
-      res.status(200).json(result);
+      res.status(201).json(result);
     } catch (err) {
       if (isHttpError(err)) {
         return res.status(err.status).json({ error: err.message });
       }
       if (err instanceof DatabaseError && err.code === DB_UNIQUE_ERROR_CODE) {
-        return res.status(400).json({ error: "Player number already exists" });
+        return res.status(409).json({ error: "Player number already exists" });
       }
       console.error(err);
       res.status(500).json({ error: "Internal server error" });
@@ -76,7 +76,7 @@ playersRouter.put(
 playersRouter.put(
   "/:id/coach",
   [basicAuthMiddleWare],
-  async (req: Request<{ id: string }>, res: Response, next: NextFunction) => {
+  async (req: Request<{ id: string }>, res: Response) => {
     const id = Number(req.params.id);
 
     try {

@@ -18,7 +18,7 @@ export const markPlayerAsNotReady = async (id: number) => {
   if (!result) {
     throw {
       status: 404,
-      error: "Player not found or already marked as needing more expertise",
+      message: "Player not found or already marked as needing more expertise",
     };
   }
 

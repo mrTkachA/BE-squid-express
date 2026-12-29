@@ -2,8 +2,6 @@ import { type PoolClient } from "pg";
 import { gamesRepository } from "../../repositories/gamesRepository";
 
 export const deactivateGameById = async (id: number, client: PoolClient) => {
-  await client.query("BEGIN");
-
   const targetGame = await gamesRepository.findById(id);
 
   if (!targetGame) {

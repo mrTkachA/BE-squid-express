@@ -11,7 +11,7 @@ export const basicAuthMiddleWare = async (
   const auth = req.headers.authorization ?? "";
 
   if (!auth || !auth.startsWith("Basic ")) {
-    res
+    return res
       .status(401)
       .set("WWW-Authenticate", "Basic realm='Squid Game Admin'")
       .json({ error: "Authentication required" });
@@ -21,7 +21,7 @@ export const basicAuthMiddleWare = async (
   const [user, pass] = credentials.split(":");
 
   if (user !== AUTH_USER || pass !== AUTH_PASS) {
-    res
+    return res
       .status(401)
       .set("WWW-Authenticate", "Basic realm='Squid Game Admin'")
       .json({ error: "Invalid credentials" });

@@ -20,9 +20,12 @@ export const playersRepository = {
   },
 
   getPlayerById: async (id: number) => {
-    const result = await pool.query(`SELECT * FROM players WHERE id = $1`, [
-      id,
-    ]);
+    const result = await pool.query(
+      `
+      SELECT * FROM players WHERE id = $1
+      `,
+      [id],
+    );
     return result.rows[0];
   },
   updatePlayerAsReady: async (id: number) => {

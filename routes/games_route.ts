@@ -25,22 +25,14 @@ gamesRouter.get("/", async (_, res: Response) => {
 });
 
 gamesRouter.post("/", async (req: Request, res: Response) => {
-  const { name } = req.body;
-
-  if (!name || !name.trim()) {
-    return res.status(400).json({
-      error: "Game name is required!",
-    });
-  }
-
   try {
-    const game = await addGame({ name: req.body.name }); // calling useCase
+    const game = await addGame({ name: req.body.name });
     res.status(201).json(game);
   } catch (err) {
     if (isHttpError(err)) {
       const status = err.status;
       const message = err.message;
-      res.status(status).json({ error: message });
+      return res.status(status).json({ error: message });
     }
     res.status(500).json({ error: "Unknown error" });
   }
@@ -86,6 +78,7 @@ gamesRouter.put(
       await client.query("COMMIT");
       res.status(200).json(result);
     } catch (err) {
+      await client.query("ROLLBACK");
       if (isHttpError(err)) {
         const status = err.status;
         const message = err.message;
